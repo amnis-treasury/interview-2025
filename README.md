@@ -18,3 +18,5 @@
 ## Start local server for the project
 
 `symfony server:start`
+
+> You can reach the symfony application here: http://127.0.0.1:8000/
