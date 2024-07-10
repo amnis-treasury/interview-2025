@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Metadata\ApiResource;
+use App\Repository\TransactionRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+#[ORM\Entity(repositoryClass: TransactionRepository::class)]
+#[ApiResource]
+class Transaction
+{
+    public const TYPE_PAYIN = 'payin';
+    public const TYPE_PAYOUT = 'payout';
+
+    public const AVAILABLE_TYPES = [self::TYPE_PAYIN, self::TYPE_PAYOUT];
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: Types::INTEGER)]
+    private int $id;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    #[Assert\NotBlank]
+    #[Assert\GreaterThanOrEqual(1)]
+    private ?string $amount;
+
+    #[ORM\Column(type: Types::STRING, length: 255)]
+    #[Assert\Length(min: 1, max: 255)]
+    private string $name;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotBlank]
+    private string $date;
+
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private bool $executed = false;
+
+    #[ORM\Column(type: Types::STRING, length: 50)]
+    #[Assert\Length(min: 1, max: 50)]
+    #[Assert\Choice(choices: self::AVAILABLE_TYPES, message: 'Choose a valid type.')]
+    private string $type;
+
+    #[ORM\Column(type: Types::STRING, length: 2)]
+    #[Assert\Length(min: 1, max: 2)]
+    private string $country;
+
+    #[ORM\Column(type: Types::STRING, length: 34)]
+    #[Assert\Length(min: 1, max: 34)]
+    private string $iban;
+
+    #[ORM\ManyToOne(targetEntity: BusinessPartner::class, inversedBy: 'transactions')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank]
+    private BusinessPartner $businessPartner;
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getAmount(): ?string
+    {
+        return $this->amount;
+    }
+
+    public function setAmount(?string $amount): void
+    {
+        $this->amount = $amount;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function getDate(): string
+    {
+        return $this->date;
+    }
+
+    public function setDate(string $date): void
+    {
+        $this->date = $date;
+    }
+
+    public function isExecuted(): bool
+    {
+        return $this->executed;
+    }
+
+    public function setExecuted(bool $executed): void
+    {
+        $this->executed = $executed;
+    }
+
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
+    public function setType(string $type): void
+    {
+        $this->type = $type;
+    }
+
+    public function getCountry(): string
+    {
+        return $this->country;
+    }
+
+    public function setCountry(string $country): void
+    {
+        $this->country = $country;
+    }
+
+    public function getIban(): string
+    {
+        return $this->iban;
+    }
+
+    public function setIban(string $iban): void
+    {
+        $this->iban = $iban;
+    }
+
+    public function getBusinessPartner(): BusinessPartner
+    {
+        return $this->businessPartner;
+    }
+
+    public function setBusinessPartner(BusinessPartner $businessPartner): void
+    {
+        $this->businessPartner->addTransaction($this);
+        $this->businessPartner = $businessPartner;
+    }
+}
