@@ -78,17 +78,22 @@
         "post-update-cmd": [
             "@auto-scripts"
         ],
-        "load-database": [
+        "init-database": [
             "bin/console doctrine:database:create",
-            "bin/console doctrine:migrations:migrate --no-interaction",
+            "bin/console doctrine:migrations:migrate --no-interaction"
+        ],
+        "init-database-with-fixtures": [
+            "@init-database",
             "bin/console doctrine:query:sql \"DELETE FROM SQLITE_SEQUENCE\"",
             "bin/console doctrine:fixtures:load --purge-with-truncate --no-interaction"
         ],
         "behat": [
             "bin/console c:c --env=test",
+            "@init-database",
             "vendor/bin/behat -v"
         ],
         "tests": [
+            "@init-database",
             "vendor/bin/behat"
         ]
     },

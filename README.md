@@ -12,7 +12,13 @@
 
 ## Prepare the database 
 
-> composer load-database
+Creating an empty database 
+
+> composer init-database
+
+OR creating a database with fixtures 
+ 
+> composer init-database-with-fixtures
 
 ## Start local server for the project
 
