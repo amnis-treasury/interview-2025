@@ -11,3 +11,16 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
+
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
+        App\Tests\Behat\:
+            resource: '../tests/Behat/*'
+
+        App\Tests\Behat\AppContext:
+            arguments:
+                $managerRegistry: "@doctrine"

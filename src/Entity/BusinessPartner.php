@@ -3,6 +3,11 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use App\Enums\BusinessPartnerStatusEnum;
+use App\Enums\LegalFormEnum;
 use App\Repository\BusinessPartnerRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -11,14 +16,16 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: BusinessPartnerRepository::class)]
-#[ApiResource]
+#[ORM\Table(name: 'business_partners')]
+#[ApiResource(
+    operations: [
+        new Get(),
+        new Post(),
+        new GetCollection()
+    ]
+)]
 class BusinessPartner
 {
-    public const STATUS_ACTIVE = 'active';
-    public const STATUS_INACTIVE = 'inactive';
-
-    public const AVAILABLE_STATUSES = [self::STATUS_ACTIVE, self::STATUS_INACTIVE];
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: Types::INTEGER)]
@@ -28,14 +35,13 @@ class BusinessPartner
     #[Assert\Length(min: 1, max: 255)]
     private string $name;
 
-    #[ORM\Column(type: Types::STRING, length: 255)]
-    #[Assert\Length(min: 1, max: 255)]
-    #[Assert\Choice(choices: self::AVAILABLE_STATUSES, message: 'Choose a valid status.')]
-    private string $status;
+    #[ORM\Column(type: Types::STRING, length: 255, enumType: BusinessPartnerStatusEnum::class)]
+    #[Assert\Type(type: BusinessPartnerStatusEnum::class, message: 'Choose a valid status.')]
+    private BusinessPartnerStatusEnum $status;
 
-    #[ORM\Column(type: Types::STRING, length: 255)]
-    #[Assert\Length(min: 1, max: 255)]
-    private string $legalForm;
+    #[ORM\Column(type: Types::STRING, length: 255, enumType: LegalFormEnum::class)]
+    #[Assert\Type(type: LegalFormEnum::class, message: 'Choose a valid legal form.')]
+    private LegalFormEnum $legalForm;
 
     #[ORM\Column(type: Types::STRING, length: 70)]
     #[Assert\Length(min: 1, max: 70)]
@@ -76,22 +82,22 @@ class BusinessPartner
         $this->name = $name;
     }
 
-    public function getStatus(): string
+    public function getStatus(): BusinessPartnerStatusEnum
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): void
+    public function setStatus(BusinessPartnerStatusEnum $status): void
     {
         $this->status = $status;
     }
 
-    public function getLegalForm(): string
+    public function getLegalForm(): LegalFormEnum
     {
         return $this->legalForm;
     }
 
-    public function setLegalForm(string $legalForm): void
+    public function setLegalForm(LegalFormEnum $legalForm): void
     {
         $this->legalForm = $legalForm;
     }

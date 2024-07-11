@@ -17,7 +17,7 @@ final class Version20240710114217 extends AbstractMigration
     public function up(Schema $schema): void
     {
         $this->addSql(<<<'SQL'
-            CREATE TABLE business_partner (
+            CREATE TABLE business_partners (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                 name VARCHAR(255) NOT NULL,
                 status VARCHAR(255) NOT NULL,
@@ -30,7 +30,7 @@ final class Version20240710114217 extends AbstractMigration
         SQL
         );
         $this->addSql(<<<'SQL'
-            CREATE TABLE "transaction" (
+            CREATE TABLE transactions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                 business_partner_id INTEGER NOT NULL,
                 amount NUMERIC(10,
@@ -42,16 +42,16 @@ final class Version20240710114217 extends AbstractMigration
                 type VARCHAR(50) NOT NULL,
                 country VARCHAR(2) NOT NULL,
                 iban VARCHAR(34) NOT NULL,
-                CONSTRAINT FK_723705D15330F055 FOREIGN KEY (business_partner_id) REFERENCES business_partner (id) NOT DEFERRABLE INITIALLY IMMEDIATE
+                CONSTRAINT FK_723705D15330F055 FOREIGN KEY (business_partner_id) REFERENCES business_partners (id) NOT DEFERRABLE INITIALLY IMMEDIATE
         )
         SQL
         );
-        $this->addSql('CREATE INDEX IDX_723705D15330F055 ON "transaction" (business_partner_id)');
+        $this->addSql('CREATE INDEX IDX_723705D15330F055 ON transactions (business_partner_id)');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE business_partner');
-        $this->addSql('DROP TABLE "transaction"');
+        $this->addSql('DROP TABLE business_partners');
+        $this->addSql('DROP TABLE transactions');
     }
 }

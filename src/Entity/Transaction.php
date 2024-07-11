@@ -3,20 +3,26 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use App\Enums\TransactionTypeEnum;
 use App\Repository\TransactionRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TransactionRepository::class)]
-#[ApiResource]
+#[ORM\Table(name: 'transactions')]
+#[ApiResource(
+    operations: [
+        new Get(),
+        new Post(),
+        new GetCollection()
+    ]
+)]
 class Transaction
 {
-    public const TYPE_PAYIN = 'payin';
-    public const TYPE_PAYOUT = 'payout';
-
-    public const AVAILABLE_TYPES = [self::TYPE_PAYIN, self::TYPE_PAYOUT];
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: Types::INTEGER)]
@@ -38,10 +44,9 @@ class Transaction
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $executed = false;
 
-    #[ORM\Column(type: Types::STRING, length: 50)]
-    #[Assert\Length(min: 1, max: 50)]
-    #[Assert\Choice(choices: self::AVAILABLE_TYPES, message: 'Choose a valid type.')]
-    private string $type;
+    #[ORM\Column(type: Types::STRING, length: 50, enumType: TransactionTypeEnum::class)]
+    #[Assert\Type(type: TransactionTypeEnum::class, message: 'Choose a valid type.')]
+    private TransactionTypeEnum $type;
 
     #[ORM\Column(type: Types::STRING, length: 2)]
     #[Assert\Length(min: 1, max: 2)]

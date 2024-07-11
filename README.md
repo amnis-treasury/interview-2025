@@ -12,11 +12,22 @@
 
 ## Prepare the database 
 
-1. `php bin/console doctrine:database:create`
-2. `php bin/console doctrine:migrations:migrate`
+> composer load-database
 
 ## Start local server for the project
 
 `symfony server:start`
 
 > You can reach the symfony application here: http://127.0.0.1:8000/
+
+# API endpoints
+
+You can check the existing API Platform endpoints here: http://127.0.0.1:8000/api/docs
+
+> It is an automatically generated documentations by API Platform, if you change something this will be regenerated automatically.
+
+# Tests
+
+## Behat tests
+
+> composer behat
