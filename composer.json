@@ -86,6 +86,9 @@
         "behat": [
             "bin/console c:c --env=test",
             "vendor/bin/behat -v"
+        ],
+        "tests": [
+            "vendor/bin/behat"
         ]
     },
     "conflict": {
