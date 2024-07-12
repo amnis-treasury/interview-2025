@@ -36,7 +36,7 @@ final class Version20240710114217 extends AbstractMigration
                 amount NUMERIC(10,
                 2) NOT NULL,
                 name VARCHAR(255) NOT NULL,
-                date DATE NOT NULL --(DC2Type:date_immutable)
+                date DATETIME NOT NULL --(DC2Type:datetime_immutable)
                 ,
                 executed BOOLEAN NOT NULL,
                 type VARCHAR(50) NOT NULL,

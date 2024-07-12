@@ -24,3 +24,4 @@ when@test:
         App\Tests\Behat\AppContext:
             arguments:
                 $managerRegistry: "@doctrine"
+                $iriConverter: "@api_platform.symfony.iri_converter"

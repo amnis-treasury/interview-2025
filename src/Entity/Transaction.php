@@ -8,6 +8,8 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use App\Enums\TransactionTypeEnum;
 use App\Repository\TransactionRepository;
+use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -18,7 +20,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new Get(),
         new Post(),
-        new GetCollection()
+        new GetCollection(),
     ]
 )]
 class Transaction
@@ -37,9 +39,9 @@ class Transaction
     #[Assert\Length(min: 1, max: 255)]
     private string $name;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotBlank]
-    private string $date;
+    private DateTimeImmutable $date;
 
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $executed = false;
@@ -86,12 +88,12 @@ class Transaction
         $this->name = $name;
     }
 
-    public function getDate(): string
+    public function getDate(): DateTimeImmutable
     {
         return $this->date;
     }
 
-    public function setDate(string $date): void
+    public function setDate(DateTimeImmutable $date): void
     {
         $this->date = $date;
     }
@@ -106,12 +108,12 @@ class Transaction
         $this->executed = $executed;
     }
 
-    public function getType(): string
+    public function getType(): TransactionTypeEnum
     {
         return $this->type;
     }
 
-    public function setType(string $type): void
+    public function setType(TransactionTypeEnum $type): void
     {
         $this->type = $type;
     }
@@ -143,7 +145,7 @@ class Transaction
 
     public function setBusinessPartner(BusinessPartner $businessPartner): void
     {
-        $this->businessPartner->addTransaction($this);
         $this->businessPartner = $businessPartner;
+        $this->businessPartner->addTransaction($this);
     }
 }
