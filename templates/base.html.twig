@@ -28,6 +28,16 @@
                     </ul>
                 </div>
             </nav>
+            <div class="row ms-1 me-1 mt-3">
+                {% for type, flashMessage in app.flashes %}
+                    {% for message in flashMessage %}
+                        <div class="alert alert-{{ type }} bg-{{ type }} text-white border-0 fade show"
+                             role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
             {% block body %}{% endblock %}
         </div>
     </body>

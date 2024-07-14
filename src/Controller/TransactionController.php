@@ -6,7 +6,9 @@ use App\Entity\Transaction;
 use App\Form\TransactionType;
 use App\Repository\BusinessPartnerRepository;
 use App\Repository\TransactionRepository;
+use App\Service\PayoutManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,6 +61,22 @@ class TransactionController extends AbstractController
         return $this->render('transaction/show.html.twig', [
             'transaction' => $transaction,
         ]);
+    }
+
+    #[Route('/{id}/execute', name: 'app_transaction_execute', methods: ['GET'])]
+    public function execute(Request $request, Transaction $transaction, PayoutManager $payoutManager): Response
+    {
+        try {
+            $payoutManager->execute($transaction);
+        } catch (Exception $exception) {
+            $request->getSession()->getFlashBag()->add('danger', $exception->getMessage());
+
+            return $this->redirectToRoute('app_transaction_list', [], Response::HTTP_SEE_OTHER);
+        }
+
+        $request->getSession()->getFlashBag()->add('success', 'Transaction successfully executed.');
+
+        return $this->redirectToRoute('app_transaction_list', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/{id}/edit', name: 'app_transaction_edit', methods: ['GET', 'POST'])]

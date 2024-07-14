@@ -33,9 +33,14 @@
                     <td>{{ businessPartner.country }}</td>
                     <td>{{ businessPartner.balance }}</td>
                     <td>
-                        <a class="btn btn-sm btn-outline-primary" href="{{ path('app_business_partner_show', {'id': businessPartner.id}) }}">Show</a>
-                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_business_partner_edit', {'id': businessPartner.id}) }}">Edit</a>
-                        <a class="btn btn-sm btn-outline-success" href="{{ path('app_transaction_list', {'businessPartnerId': businessPartner.id}) }}">Transactions</a>
+                        <div class="btn-group" role="group">
+                            <a class="btn btn-sm btn-outline-primary"
+                               href="{{ path('app_business_partner_show', {'id': businessPartner.id}) }}">Show</a>
+                            <a class="btn btn-sm btn-outline-secondary"
+                               href="{{ path('app_business_partner_edit', {'id': businessPartner.id}) }}">Edit</a>
+                            <a class="btn btn-sm btn-outline-success"
+                               href="{{ path('app_transaction_list', {'businessPartnerId': businessPartner.id}) }}">Transactions</a>
+                        </div>
                     </td>
                 </tr>
             {% else %}
