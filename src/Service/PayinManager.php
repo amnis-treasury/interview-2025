@@ -8,6 +8,10 @@ use App\Exceptions\TransactionExecutionException;
 
 class PayinManager
 {
+    public function __construct(private readonly BalanceManager $balanceManager)
+    {
+    }
+
     public function execute(Transaction $transaction): void
     {
         if ($transaction->getType() !== TransactionTypeEnum::PAYIN) {
@@ -19,5 +23,7 @@ class PayinManager
         }
 
         $transaction->setExecuted(true);
+
+        $this->balanceManager->increaseBalance($transaction->getBusinessPartner(), $transaction->getAmount());
     }
 }

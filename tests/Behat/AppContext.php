@@ -55,6 +55,7 @@ class AppContext implements Context
             $businessPartner->setName($businessPartnerItem['name']);
             $businessPartner->setStatus($businessPartnerItem['status']);
             $businessPartner->setLegalForm($businessPartnerItem['legalForm']);
+            $businessPartner->setBalance($businessPartnerItem['balance']);
             $businessPartner->setAddress($businessPartnerItem['address']);
             $businessPartner->setCity($businessPartnerItem['city']);
             $businessPartner->setZip($businessPartnerItem['zip']);
@@ -143,20 +144,20 @@ class AppContext implements Context
         }
 
         switch ($name) {
-            case "status":
+            case 'status':
                 $value = BusinessPartnerStatusEnum::tryFrom($value);
                 break;
-            case "date":
+            case 'date':
                 $value = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $value);
                 break;
-            case "legalForm":
+            case 'legalForm':
                 $value = LegalFormEnum::tryFrom($value);
                 break;
-            case "type":
+            case 'type':
                 $value = TransactionTypeEnum::tryFrom($value);
                 break;
-            case "transaction":
-            case "businessPartner":
+            case 'transaction':
+            case 'businessPartner':
                 $value = $this->iriConverter->getResourceFromIri($value);
                 break;
         }

@@ -174,6 +174,5 @@ class Transaction
     public function setBusinessPartner(BusinessPartner $businessPartner): void
     {
         $this->businessPartner = $businessPartner;
-        $this->businessPartner->addTransaction($this);
     }
 }

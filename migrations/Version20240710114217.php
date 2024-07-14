@@ -22,6 +22,7 @@ final class Version20240710114217 extends AbstractMigration
                 name VARCHAR(255) NOT NULL,
                 status VARCHAR(255) NOT NULL,
                 legal_form VARCHAR(255) NOT NULL,
+                balance NUMERIC(10, 2) NOT NULL,
                 address VARCHAR(70) NOT NULL,
                 city VARCHAR(35) NOT NULL,
                 zip VARCHAR(16) NOT NULL,

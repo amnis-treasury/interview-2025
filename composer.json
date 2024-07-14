@@ -92,9 +92,15 @@
             "@init-database",
             "vendor/bin/behat -v"
         ],
+        "phpunit": [
+            "bin/console c:c --env=test",
+            "@init-database",
+            "vendor/bin/phpunit"
+        ],
         "tests": [
             "@init-database",
-            "vendor/bin/behat"
+            "vendor/bin/behat",
+            "vendor/bin/phpunit"
         ]
     },
     "conflict": {
