@@ -7,7 +7,7 @@
 
     {{ include('business_partner/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a class="btn btn-secondary float-start" {{ path('app_business_partner_list') }}">Back to list</a>
+    <a class="btn btn-sm btn-outline-secondary float-start" href="{{ path('app_business_partner_list') }}">Back to list</a>
 
     {{ include('business_partner/_delete_form.html.twig') }}
 {% endblock %}

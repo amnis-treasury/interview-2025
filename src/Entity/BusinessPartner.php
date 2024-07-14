@@ -81,6 +81,11 @@ class BusinessPartner
     #[Groups(['BusinessPartnerView'])]
     private Collection $transactions;
 
+    public function __toString(): string
+    {
+        return $this->getName();
+    }
+
     public function __construct()
     {
         $this->transactions = new ArrayCollection();
