@@ -42,7 +42,7 @@ class AppContext implements Context
     }
 
     /**
-     * @Given create a business partner with data:
+     * @Given there is a business partner with data:
      */
     public function createBusinessPartner(TableNode $tableNode)
     {

@@ -7,7 +7,7 @@ Feature: Business partner
     Given I add "Content-Type" header equal to "application/ld+json"
 
   Scenario: Get a list of business partners
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
       | AMNIS Europe AG            | active | limited_liability_company | 200     | Gewerbeweg 15    | Vaduz  | 9490 | LI      |
@@ -16,7 +16,7 @@ Feature: Business partner
     And the JSON node "hydra:member" should have 2 elements
 
   Scenario: Get a business partner
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
     When I send a GET request to "/api/business_partners/1"

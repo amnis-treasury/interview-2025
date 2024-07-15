@@ -7,7 +7,7 @@ Feature: Transaction
     Given I add "Content-Type" header equal to "application/ld+json"
 
   Scenario: Get a list of transactions
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
       | AMNIS Europe AG            | active | limited_liability_company | 200     | Gewerbeweg 15    | Vaduz  | 9490 | LI      |
@@ -20,7 +20,7 @@ Feature: Transaction
     And the JSON node "hydra:member" should have 2 elements
 
   Scenario: Get a transaction
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
     Given create a transaction with data:
@@ -39,7 +39,7 @@ Feature: Transaction
     And the JSON node "businessPartner" should be equal to the string "/api/business_partners/1"
 
   Scenario: Create payin transaction
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
     When I send a POST request to "/api/transactions/payin" with body:
@@ -65,7 +65,7 @@ Feature: Transaction
     And the JSON node "businessPartner" should be equal to the string "/api/business_partners/1"
 
   Scenario: Create payout transaction
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
     When I send a POST request to "/api/transactions/payout" with body:
@@ -91,7 +91,7 @@ Feature: Transaction
     And the JSON node "businessPartner" should be equal to the string "/api/business_partners/1"
 
   Scenario: Execute payout transaction
-    Given create a business partner with data:
+    Given there is a business partner with data:
       | name                       | status | legalForm                 | balance | address          | city   | zip  | country |
       | AMNIS Treasury Services AG | active | limited_liability_company | 400     | Baslerstrasse 60 | Zürich | 8048 | CH      |
     When I send a POST request to "/api/transactions/payout" with body:
