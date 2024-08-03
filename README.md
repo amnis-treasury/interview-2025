@@ -5,7 +5,7 @@ This project is a very dummy version of our system, where you can manually creat
 
 1. Introduce the possibility of having multiple currency accounts in the system. Keep in mind, that we need the possibility to show in the API / UI transactions on a specific currency account.
 
-2. Introduce the “currency exchange” type, which would make it possible to convert an amount from one currency to another. The currency exchange would need at least the following properties:
+2. Introduce the “currency exchange” function, which would make it possible to convert an amount from one currency to another. The currency exchange would need at least the following properties:
 - from_currency
 - to_currency
 - from_amount
@@ -13,6 +13,7 @@ This project is a very dummy version of our system, where you can manually creat
 - exchange rate - this would hold the information, with which rate the customer could exchange.
 
 Example: Sell 1000.00 CHF and Buy EUR, with an exchange_rate of “1.1”. In this example, the customer would receive 1100.00 EUR → sell_amount * exchange_rate
+For the sake of this task, you can hardcode the exchange rate in a function to be always the same.
 
 ## How to test, if it works correctly
 
