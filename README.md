@@ -12,8 +12,10 @@ This project is a very dummy version of our system, where you can manually creat
 - to_amount
 - exchange rate - this would hold the information, with which rate the customer could exchange.
 
+Expect that in reality there are at least 15 more fields.
+
 Example: Sell 1000.00 CHF and Buy EUR, with an exchange_rate of “1.1”. In this example, the customer would receive 1100.00 EUR → sell_amount * exchange_rate
-For the sake of this task, you can hardcode the exchange rate in a function to be always the same.
+For the sake of this task, you can hardcode the exchange rate in a function to be always the same for any currency pair.
 
 ## How to test, if it works correctly
 
@@ -25,6 +27,9 @@ After all 3 transactions are executed, both the CHF and the EUR should be empty.
 If you fetch the transactions on the 
 - CHF account: you should see +1000.00 CHF and -1000.00 CHF (payin and exchange)
 - EUR account: you should see +1100.00 EUR and - 1100.00 EUR (exchange and payout)
+
+Please upload your solution to a public github repository and create a merge request with your changes.
+The UI serves only a trivial control purpose, it does not need any design upgrade or replacament, but the requested changes should be reflected there as well.
 
 # Installation and usage
 
